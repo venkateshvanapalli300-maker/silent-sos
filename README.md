@@ -19,7 +19,6 @@ location are future work. In a real emergency, always call 112 (India) first.
 ## Files
 
 - `index.html` - the project website (GitHub Pages)
-- `silentsos-source.zip` - Android app source (Java, no dependencies) and build script
-- Releases - `SilentSOS.apk`, ready to install on Android 7+
+- Releases - `SilentSOS.apk` (ready to install on Android 7+) and `silentsos-source.zip` (Android app source, Java with no dependencies, plus build script)
 
 Developed by Venkatesh

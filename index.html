@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SilentSOS - Discreet Emergency Help, One Tap Away</title>
+<meta name="description" content="SilentSOS is a privacy-first emergency alert concept: discreet activation, instant location sharing with trusted contacts, and a working web demo you can try today.">
+<link rel="canonical" href="https://venkateshvanapalli300-maker.github.io/silent-sos/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23e63946'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='28' font-weight='bold' fill='white' text-anchor='middle'%3ES%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0d1117;
+    --panel: #161b22;
+    --panel2: #1c2330;
+    --line: #2b3442;
+    --text: #e8edf3;
+    --muted: #9aa7b8;
+    --red: #e63946;
+    --green: #2ea96c;
+    --amber: #d9a136;
+    --blue: #4d9de0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
+
+  /* Hero */
+  header.hero {
+    background: linear-gradient(160deg, #1a0e12 0%, #0d1117 55%);
+    border-bottom: 1px solid var(--line);
+    padding: 56px 0 44px;
+    text-align: center;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--red);
+    border: 1px solid var(--red);
+    border-radius: 999px;
+    padding: 5px 14px;
+    margin-bottom: 20px;
+  }
+  .logo-mark {
+    width: 84px; height: 84px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ff5a66, var(--red) 60%, #a71d2a);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 38px; font-weight: 800; color: #fff;
+    box-shadow: 0 0 0 8px rgba(230,57,70,.12), 0 0 42px rgba(230,57,70,.35);
+  }
+  h1 { font-size: 40px; letter-spacing: -0.5px; margin-bottom: 12px; }
+  h1 .accent { color: var(--red); }
+  .tagline { font-size: 18px; color: var(--muted); max-width: 560px; margin: 0 auto 8px; }
+  .honest-note { font-size: 14px; color: var(--amber); margin-top: 14px; }
+
+  section { padding: 44px 0; border-bottom: 1px solid var(--line); }
+  h2 { font-size: 26px; margin-bottom: 8px; letter-spacing: -0.3px; }
+  h2 .num { color: var(--red); font-size: 15px; display: block; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .lead { color: var(--muted); margin-bottom: 24px; max-width: 640px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px;
+  }
+  .card h3 { font-size: 16px; margin-bottom: 6px; }
+  .card p { font-size: 14px; color: var(--muted); }
+  .icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; margin-bottom: 12px;
+    background: var(--panel2); border: 1px solid var(--line);
+  }
+
+  /* Steps */
+  .steps { counter-reset: step; }
+  .step {
+    display: flex; gap: 16px; padding: 16px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .step:last-child { border-bottom: none; }
+  .step::before {
+    counter-increment: step;
+    content: counter(step);
+    flex: 0 0 34px; height: 34px;
+    border-radius: 50%;
+    background: var(--red);
+    color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step h3 { font-size: 15px; margin-bottom: 2px; }
+  .step p { font-size: 14px; color: var(--muted); }
+
+  /* Demo */
+  .demo-box {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 26px;
+    text-align: center;
+  }
+  .demo-btn {
+    background: var(--red);
+    color: #fff; border: none;
+    font-size: 17px; font-weight: 700;
+    padding: 15px 34px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(230,57,70,.35);
+    transition: transform .1s ease;
+  }
+  .demo-btn:active { transform: scale(.97); }
+  .demo-status { font-size: 14px; color: var(--muted); margin-top: 16px; min-height: 20px; }
+  .demo-result { display: none; margin-top: 18px; text-align: left; }
+  .demo-result.show { display: block; }
+  .loc-line {
+    background: var(--panel2); border: 1px solid var(--line);
+    border-radius: 10px; padding: 12px 14px;
+    font-size: 14px; word-break: break-all; margin-bottom: 12px;
+  }
+  .send-row { display: flex; gap: 10px; flex-wrap: wrap; }
+  .send-btn {
+    flex: 1; min-width: 140px;
+    text-align: center; text-decoration: none;
+    font-weight: 600; font-size: 15px;
+    padding: 12px; border-radius: 10px;
+  }
+  .send-wa { background: #1f9e54; color: #fff; }
+  .send-sms { background: var(--blue); color: #fff; }
+  .send-maps { background: var(--panel2); color: var(--text); border: 1px solid var(--line); }
+
+  /* Honesty table */
+  .truth { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 640px) { .truth { grid-template-columns: 1fr; } }
+  .truth .can { border-top: 3px solid var(--green); }
+  .truth .cant { border-top: 3px solid var(--amber); }
+  .truth ul { margin: 10px 0 0 18px; }
+  .truth li { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  .truth h3 { font-size: 15px; }
+  .can h3 { color: var(--green); }
+  .cant h3 { color: var(--amber); }
+
+  footer {
+    padding: 30px 0 40px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer .dev { color: var(--text); font-weight: 600; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="logo-mark">S</div>
+    <div class="badge">Concept + Working Demo</div>
+    <h1>Silent<span class="accent">SOS</span></h1>
+    <p class="tagline">A privacy-first emergency alert system: discreet activation, instant location sharing with people you trust, and a message for help sent in seconds.</p>
+    <p class="honest-note">Honest note: the prototype Android app is ready to download below. Background voice and lock-screen triggers are still future work. Details below.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">The problem</span>When seconds matter, phones are too slow</h2>
+    <p class="lead">During an emergency, there may be no time to unlock a phone, find a contact, and type a message. SilentSOS is designed around one idea: asking for help should take one discreet move, not thirty seconds of tapping.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">⏱️</div>
+        <h3>No time to unlock</h3>
+        <p>In a threat, accident, or medical emergency, every step between danger and calling for help costs precious seconds.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🚫</div>
+        <h3>Can't be seen calling</h3>
+        <p>Sometimes visibly dialling a number is itself unsafe. Activation has to be discreet enough to go unnoticed.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📡</div>
+        <h3>Weak network</h3>
+        <p>Emergencies don't wait for good signal. Alerts need a fallback that works with limited connectivity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">The solution</span>How SilentSOS is designed to work</h2>
+    <p class="lead">The full vision is a mobile app that stays ready in the background and acts the instant you trigger it.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="icon">👆</div>
+        <h3>Discreet triggers</h3>
+        <p>Configurable gestures (like a power-button pattern) or a voice phrase activate the alert without opening the app.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📍</div>
+        <h3>Location to trusted contacts</h3>
+        <p>Your live location goes straight to the people you chose in advance, nobody else.</p>
+      </div>
+      <div class="card">
+        <div class="icon">💬</div>
+        <h3>Automatic message</h3>
+        <p>A short, pre-written emergency message is sent for you, so no typing is needed under stress.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🛡️</div>
+        <h3>Low-connectivity fallback</h3>
+        <p>If data is weak, the design falls back to SMS, which needs far less signal than the internet.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔒</div>
+        <h3>Privacy first</h3>
+        <p>Contacts and messages stay on your device. No account, no cloud profile, no tracking. Location moves only when you trigger it.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🔍</div>
+        <h3>No false alarms</h3>
+        <p>A short countdown with a cancel option guards against accidental triggers, and a silent mode keeps activation discreet.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="app">
+  <div class="wrap">
+    <h2><span class="num">Get the app</span>SilentSOS prototype for Android</h2>
+    <p class="lead">A real installable app with a big SOS button, a 5-second cancel countdown, shake-to-trigger while the app is open, and automatic SMS with your live location link to your trusted contacts. Everything stays on your phone: no account, no server, no tracking.</p>
+    <div class="demo-box">
+      <a class="demo-btn" style="display:inline-block;text-decoration:none" href="https://github.com/venkateshvanapalli300-maker/silent-sos/releases/latest/download/SilentSOS.apk">Download SilentSOS.apk (prototype)</a>
+      <div class="demo-status">Android 7 or newer. Your phone will ask to allow installs from your browser, that is normal for a direct APK. Then open the app and allow location and SMS permissions.</div>
+    </div>
+    <div class="grid" style="margin-top:14px">
+      <div class="card">
+        <div class="icon">&#9889;</div>
+        <h3>What the app does</h3>
+        <p>One tap (or a shake while the app is open) starts a 5-second countdown, then sends your SMS with a Google Maps location link to every trusted contact you saved.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#9989;</div>
+        <h3>Test mode built in</h3>
+        <p>A Test button shows the exact message and contacts without sending anything, so you can check it safely.</p>
+      </div>
+      <div class="card">
+        <div class="icon">&#9888;</div>
+        <h3>Prototype, not a safety product</h3>
+        <p>Shake works only while the app is open. Always call 112 (India) first in a real emergency. This app is a helper, not a replacement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">Try in browser</span>The part that works from this web page</h2>
+    <p class="lead">A web page cannot run in the background, but it <em>can</em> share your location and open a pre-filled emergency message when you tap. Try the real demo below. Nothing is uploaded or stored; everything happens in your browser.</p>
+    <div class="demo-box">
+      <button class="demo-btn" id="sosBtn">Get my emergency location</button>
+      <div class="demo-status" id="status">Tap the button. Your browser will ask for location permission.</div>
+      <div class="demo-result" id="result">
+        <div class="loc-line" id="locText"></div>
+        <div class="send-row">
+          <a class="send-btn send-wa" id="waLink" href="#" target="_blank" rel="noopener">Send on WhatsApp</a>
+          <a class="send-btn send-sms" id="smsLink" href="#">Send by SMS</a>
+          <a class="send-btn send-maps" id="mapsLink" href="#" target="_blank" rel="noopener">Open in Maps</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">Being honest</span>What a web page can and cannot do</h2>
+    <p class="lead">This project values honesty over hype. Here is exactly where the line is.</p>
+    <div class="truth">
+      <div class="card can">
+        <h3>Works from this page today</h3>
+        <ul>
+          <li>Get your GPS location when you tap the button</li>
+          <li>Open a pre-filled WhatsApp or SMS emergency message with your location link</li>
+          <li>Explain the concept and help someone act fast in a browser</li>
+          <li>Runs on any phone with a browser, no install, no account</li>
+        </ul>
+      </div>
+      <div class="card cant">
+        <h3>Still future work</h3>
+        <ul>
+          <li>Power-button gestures or shake triggers while the phone is locked</li>
+          <li>Voice activation listening in the background</li>
+          <li>Continuous live location shared during an active alert</li>
+          <li>Certification as a safety product: this is a prototype</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="num">Roadmap</span>From concept to app</h2>
+    <div class="steps">
+      <div class="step">
+        <div>
+          <h3>Done: concept site and prototype Android app</h3>
+          <p>This page, plus the installable app above with SOS button, countdown, shake trigger and SMS with location.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Next: background triggers</h3>
+          <p>A foreground service for shake and volume-button triggers even when the screen is off, with battery-optimisation handling.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Later: voice trigger and trusted-circle live location</h3>
+          <p>On-device wake phrase and optional live location for your circle during an active alert, consent-based.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p class="dev">Developed by Venkatesh</p>
+    <p>SilentSOS is a prototype project, not a certified safety product. In a real emergency, always call your local emergency number first (112 in India).</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var btn = document.getElementById('sosBtn');
+  var status = document.getElementById('status');
+  var result = document.getElementById('result');
+  var locText = document.getElementById('locText');
+  var waLink = document.getElementById('waLink');
+  var smsLink = document.getElementById('smsLink');
+  var mapsLink = document.getElementById('mapsLink');
+
+  btn.addEventListener('click', function () {
+    if (!navigator.geolocation) {
+      status.textContent = 'This browser does not support location. Try Chrome on your phone.';
+      return;
+    }
+    status.textContent = 'Getting your location...';
+    btn.disabled = true;
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var lat = pos.coords.latitude.toFixed(6);
+      var lon = pos.coords.longitude.toFixed(6);
+      var mapsUrl = 'https://maps.google.com/?q=' + lat + ',' + lon;
+      var msg = 'EMERGENCY: I need help. My location: ' + mapsUrl;
+      locText.textContent = 'Your location: ' + lat + ', ' + lon + ' (about ' + Math.round(pos.coords.accuracy) + ' m accuracy)';
+      waLink.href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+      smsLink.href = 'sms:?&body=' + encodeURIComponent(msg);
+      mapsLink.href = mapsUrl;
+      result.classList.add('show');
+      status.textContent = 'Location ready. Pick how to send it:';
+      btn.disabled = false;
+    }, function (err) {
+      status.textContent = 'Could not get location (' + err.message + '). Check permission and try again.';
+      btn.disabled = false;
+    }, { enableHighAccuracy: true, timeout: 15000 });
+  });
+})();
+</script>
+
+</body>
+</html>
